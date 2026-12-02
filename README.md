@@ -76,15 +76,9 @@ Terminal 2 prints one `WEBHOOK {"event":"book.created",...}` line per create, up
 
 ## Architecture
 
-```
-HTTP service (Akka HTTP + tapir)      Core (ZIO)                    Actor service
-HttpServer -> Middleware -> Routes -> BookService -> BookRepository
-                                         |
-                                         +-> BookEvents (port) -> BookActors -> StatsActor
-                                                                              -> WebhookActor -> POST to receivers
-```
+![Architecture](docs/architecture.svg)
 
-Diagram and notes in [docs/architecture.md](docs/architecture.md).
+Notes and a text version in [docs/architecture.md](docs/architecture.md).
 
 ```
 src/main/scala/com/example

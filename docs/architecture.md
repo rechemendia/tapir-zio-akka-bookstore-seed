@@ -1,5 +1,9 @@
 # Architecture
 
+![Architecture](architecture.svg)
+
+The same view as a text diagram:
+
 ```mermaid
 flowchart LR
   Client([Client]) -->|HTTP| Server
